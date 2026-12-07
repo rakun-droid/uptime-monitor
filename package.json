@@ -1,0 +1,9 @@
+{
+  "name": "uptime-monitor",
+  "version": "1.0.0",
+  "description": "Pantau apakah situs UP atau DOWN — jalan lokal atau otomatis via GitHub Actions",
+  "main": "scripts/check.js",
+  "scripts": {
+    "check": "node scripts/check.js"
+  }
+}

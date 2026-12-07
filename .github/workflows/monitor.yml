@@ -1,0 +1,23 @@
+name: Uptime Monitor
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # tiap 30 menit
+  workflow_dispatch:          # bisa juga jalan manual dari tab Actions
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cek uptime
+        run: node scripts/check.js
+      - name: Simpan riwayat
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: state
+          path: state.json
+          retention-days: 30
